@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Internship Registration</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <h1>Internship Registration</h1>
+
+    <div id="success" class="success" role="status" tabindex="-1" hidden>
+      <p id="successText"></p>
+      <p id="countdown" class="muted"></p>
+      <button id="dismissSuccess" type="button" class="btn secondary">Dismiss</button>
+    </div>
+
+    <form id="regForm" autocomplete="on">
+      <fieldset>
+        <legend>Account details</legend>
+
+        <label for="fullName">Full name</label>
+        <input id="fullName" name="fullName" data-validate required autocomplete="name"
+               pattern="[\p{L}][\p{L} '\-]{2,}" placeholder="e.g. Ayesha Khan" aria-describedby="fullName-error">
+        <p id="fullName-error" class="error" aria-live="polite"></p>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" data-validate required autocomplete="email"
+               placeholder="name@example.com" aria-describedby="email-error">
+        <p id="email-error" class="error" aria-live="polite"></p>
+
+        <label for="age">Age (16 to 60)</label>
+        <input id="age" name="age" type="number" min="16" max="60" data-validate required
+               placeholder="e.g. 21" aria-describedby="age-error">
+        <p id="age-error" class="error" aria-live="polite"></p>
+
+        <label for="track">Track</label>
+        <select id="track" name="track" data-validate required aria-describedby="track-error">
+          <option value="">Choose a track</option>
+          <option value="web">Web Development</option>
+          <option value="data">Data Analysis</option>
+          <option value="design">UI Design</option>
+        </select>
+        <p id="track-error" class="error" aria-live="polite"></p>
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" data-validate required autocomplete="new-password"
+               placeholder="At least 8 characters" aria-describedby="password-error strengthLabel">
+        <div class="meter" aria-hidden="true"><div id="strengthBar" class="meter-bar" data-level="0"></div></div>
+        <p id="strengthLabel" class="muted" aria-live="polite">Password strength: not set</p>
+        <p id="password-error" class="error" aria-live="polite"></p>
+
+        <label for="confirm">Confirm password</label>
+        <input id="confirm" name="confirm" type="password" data-validate required autocomplete="new-password"
+               placeholder="Repeat your password" aria-describedby="confirm-error">
+        <p id="confirm-error" class="error" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>About you</legend>
+
+        <label for="about">Short bio (optional)</label>
+        <textarea id="about" name="about" rows="3" maxlength="200" aria-describedby="aboutCount"
+                  placeholder="Tell us a little about yourself"></textarea>
+        <p id="aboutCount" class="muted">0 / 200</p>
+
+        <div id="interestGroup" role="group" aria-labelledby="interestLabel">
+          <p id="interestLabel" class="group-label">Interests (choose at least one)</p>
+          <label class="check"><input type="checkbox" name="interest" value="JavaScript"> JavaScript</label>
+          <label class="check"><input type="checkbox" name="interest" value="HTML &amp; CSS"> HTML &amp; CSS</label>
+          <label class="check"><input type="checkbox" name="interest" value="UI Design"> UI Design</label>
+          <label class="check"><input type="checkbox" name="interest" value="Databases"> Databases</label>
+          <label class="check"><input type="checkbox" name="interest" value="Git"> Git</label>
+        </div>
+        <p id="interests-error" class="error" aria-live="polite"></p>
+
+        <p class="group-label">Selected: <span id="chipCount">0 selected</span></p>
+        <ul id="chipList" class="chips"></ul>
+        <p id="chipEmpty" class="muted">No interests selected yet.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Additional information</legend>
+        <div id="tablist" role="tablist" aria-label="Additional information">
+          <button id="tab-contact" type="button" role="tab" data-tab="contact" aria-selected="true" aria-controls="panel-contact">Contact</button>
+          <button id="tab-experience" type="button" role="tab" data-tab="experience" aria-selected="false" aria-controls="panel-experience" tabindex="-1">Experience</button>
+          <button id="tab-preferences" type="button" role="tab" data-tab="preferences" aria-selected="false" aria-controls="panel-preferences" tabindex="-1">Preferences</button>
+        </div>
+
+        <div id="panel-contact" role="tabpanel" data-panel="contact" aria-labelledby="tab-contact">
+          <label for="phone">Phone (optional)</label>
+          <input id="phone" name="phone" type="tel" data-validate pattern="\+?[0-9 ]{10,15}"
+                 autocomplete="tel" placeholder="+92 300 0000000" aria-describedby="phone-error">
+          <p id="phone-error" class="error" aria-live="polite"></p>
+          <label for="city">City (optional)</label>
+          <input id="city" name="city" autocomplete="address-level2" placeholder="e.g. Lahore">
+        </div>
+
+        <div id="panel-experience" role="tabpanel" data-panel="experience" aria-labelledby="tab-experience" hidden>
+          <p class="group-label">Experience level</p>
+          <label class="check"><input type="radio" name="level" value="Beginner" checked> Beginner</label>
+          <label class="check"><input type="radio" name="level" value="Intermediate"> Intermediate</label>
+          <label class="check"><input type="radio" name="level" value="Advanced"> Advanced</label>
+        </div>
+
+        <div id="panel-preferences" role="tabpanel" data-panel="preferences" aria-labelledby="tab-preferences" hidden>
+          <label class="check"><input type="checkbox" name="newsletter" value="yes"> Send me the internship newsletter</label>
+        </div>
+      </fieldset>
+
+      <label class="check">
+        <input id="terms" name="terms" type="checkbox" data-validate required aria-describedby="terms-error">
+        I accept the terms and conditions
+      </label>
+      <p id="terms-error" class="error" aria-live="polite"></p>
+
+      <p id="formHint" class="muted" role="status"></p>
+      <div class="actions">
+        <button id="submitBtn" type="submit" class="btn">Register</button>
+        <button id="resetBtn" type="reset" class="btn secondary">Reset</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>
